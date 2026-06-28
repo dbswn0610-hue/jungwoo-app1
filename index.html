@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정우의 검은띠 수련장</title>
+<style>
+body{margin:0;background:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.wrap{max-width:520px;margin:20px auto;background:#fff;border-radius:24px;padding:20px;box-shadow:0 8px 20px rgba(0,0,0,.12);text-align:center}
+h1{margin:0 0 8px}
+#belt{font-size:36px;font-weight:bold}
+#bar{font-size:38px;margin:16px 0}
+#mission{font-size:30px;font-weight:bold;margin:16px 0}
+button{width:100%;padding:16px;border:none;border-radius:16px;font-size:22px;margin-top:10px}
+.ok{background:#222;color:#fff}
+.next{background:#ececec}
+.overlay{display:none;position:fixed;inset:0;background:#fff;justify-content:center;align-items:center;flex-direction:column;text-align:center}
+.overlay h2{font-size:46px;margin:10px}
+.overlay .weapon{font-size:42px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🥷 검은띠 수련장</h1>
+<div id="belt">🤍 흰띠</div>
+<div id="bar"></div>
+<div id="mission">💎 보석 줍기 5회</div>
+<div id="goal">엄마와 재미있게 미션!</div>
+<button class="ok" onclick="success()">성공했어요!</button>
+<button class="next" onclick="randomMission()">🎲 다른 미션</button>
+</div>
+
+<div class="overlay" id="pop">
+<div style="font-size:80px">🥷</div>
+<h2>닌자 무기 받기!</h2>
+<div class="weapon">🌀 표창</div>
+<button class="ok" onclick="pop.style.display='none'">계속 수련하기</button>
+</div>
+
+<script>
+const missions=[
+["💎 보석 줍기 5회","엄마의 보석을 찾아라!"],
+["🌋 용암 피하기","바닥을 밟지 마!"],
+["🦀 게 닌자 걷기","왕복하기!"],
+["🤸 닌자 점프","10번 점프!"],
+["➕ 9 + 7 = ?","정답 말하기!"],
+["🔤 ㅁ으로 시작하는 말","3개 말하기!"]
+];
+const belts=["🤍 흰띠","🟡 노란띠","🟢 초록띠","🔵 파란띠","🟤 갈색띠","⚫ 검은띠"];
+let belt=0,fill=0,need=5;
+function draw(){
+let s="";
+for(let i=0;i<need;i++)s+=i<fill?"🟨":"⬜";
+bar.textContent=s;
+beltEl.textContent=belts[belt];
+}
+const beltEl=document.getElementById("belt");
+function randomMission(){
+let m=missions[Math.floor(Math.random()*missions.length)];
+mission.textContent=m[0];
+goal.textContent=m[1];
+}
+function success(){
+fill++;
+if(fill>=need){
+fill=0;
+if(belt<belts.length-1)belt++;
+document.getElementById("pop").style.display="flex";
+}
+draw();
+randomMission();
+}
+draw();
+</script>
+</body>
+</html>
